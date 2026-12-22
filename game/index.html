@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BotArena — replayable duel arena for autonomous bots</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">BA</div>
+    <div>
+      <h1>BotArena</h1>
+      <p>Sealed-bid delivery duels · deterministic replay · version comparison</p>
+    </div>
+  </div>
+  <div class="rules-chip">30 orders × 2 legs (seats swapped) · capacity 24 · cost 3/unit · lowest valid bid wins · ties → seat A</div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="arena" class="active">Arena</button>
+  <button data-tab="replay">Replay</button>
+  <button data-tab="leaderboard">Leaderboard</button>
+  <button data-tab="compare">Version comparison</button>
+  <button data-tab="developer">Developer</button>
+</nav>
+
+<main>
+  <section id="tab-arena" class="tab active">
+    <div class="controls card">
+      <label>Bot X <select id="arena-bot-x"></select></label>
+      <label>Bot Y <select id="arena-bot-y"></select></label>
+      <label>Seed <input id="arena-seed" value="arena-42" size="12"></label>
+      <button id="arena-new" class="primary">New duel</button>
+      <span class="spacer"></span>
+      <button id="arena-back">◀ Step back</button>
+      <button id="arena-play" class="primary">▶ Play</button>
+      <button id="arena-step">Step ▶</button>
+      <button id="arena-restart">Restart</button>
+    </div>
+    <div id="arena-stage"></div>
+  </section>
+
+  <section id="tab-replay" class="tab">
+    <div class="controls card">
+      <label>Bot X <select id="replay-bot-x"></select></label>
+      <label>Bot Y <select id="replay-bot-y"></select></label>
+      <label>Seed <input id="replay-seed" value="arena-42" size="12"></label>
+      <button id="replay-open" class="primary">Open replay</button>
+      <span class="spacer"></span>
+      <button id="replay-back">◀</button>
+      <input id="replay-slider" type="range" min="0" max="60" value="0">
+      <button id="replay-step">▶</button>
+    </div>
+    <div id="replay-stage"></div>
+  </section>
+
+  <section id="tab-leaderboard" class="tab">
+    <div class="controls card">
+      <strong>Round-robin league</strong>
+      <span id="league-note"></span>
+      <span class="spacer"></span>
+      <button id="league-run" class="primary">Re-run league</button>
+    </div>
+    <div id="league-stage"></div>
+  </section>
+
+  <section id="tab-compare" class="tab">
+    <div class="controls card">
+      <label>Version X <select id="compare-x"></select></label>
+      <label>Version Y <select id="compare-y"></select></label>
+      <span>vs Sprint, Marge, Zufall-fix · same seeds</span>
+      <span class="spacer"></span>
+      <button id="compare-run" class="primary">Compare</button>
+    </div>
+    <div id="compare-stage"></div>
+  </section>
+
+  <section id="tab-developer" class="tab">
+    <div class="dev-grid">
+      <div class="card">
+        <h2>Bot interface</h2>
+        <p>A bot receives only the visible state and returns an integer bid or <code>null</code> to pass. Deterministic: use <code>view.rng</code>, never <code>Math.random</code>.</p>
+        <pre id="bot-interface-code"></pre>
+        <h3>Add a parametric bot (live)</h3>
+        <div class="form-row">
+          <label>Name <input id="dev-name" value="Eigenbau" size="12"></label>
+          <label>Base margin <input id="dev-margin" type="number" value="3" min="1" max="15"></label>
+          <label>Capacity caution <input id="dev-caution" type="number" value="0.6" min="0" max="2" step="0.1"></label>
+          <label>Min profit <input id="dev-minprofit" type="number" value="2" min="1" max="15"></label>
+          <button id="dev-add" class="primary">Register bot</button>
+        </div>
+        <p id="dev-status" class="note"></p>
+      </div>
+      <div class="card">
+        <h2>Duel log export / import</h2>
+        <p>Full JSON log of the current arena duel: seed, orders, both legs, totals, hash. Import validates the hash before opening it in Replay.</p>
+        <div class="form-row">
+          <button id="dev-export" class="primary">Export current duel</button>
+          <button id="dev-download">Download .json</button>
+          <button id="dev-import">Import &amp; open replay</button>
+        </div>
+        <textarea id="dev-log" rows="16" spellcheck="false" placeholder="Exported duel log JSON appears here — or paste one to import."></textarea>
+        <p id="dev-log-status" class="note"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Offline static app · no network requests · same seed + same bots = same duel log, every time.</footer>
+<script type="module" src="src/app-arena-ui.js"></script>
+</body>
+</html>
